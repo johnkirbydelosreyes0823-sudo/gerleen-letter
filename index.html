@@ -4,7 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Letter for Gerleen</title>
+<meta name="theme-color" content="#100b14">
+
+<title>A Letter for Gerleen ♡</title>
 
 <style>
 * {
@@ -14,107 +16,201 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: #f5e9e3;
-  color: #654b49;
+  background:
+    radial-gradient(ellipse at top, #482448 0%, transparent 55%),
+    linear-gradient(145deg, #100b14, #1c101d 60%, #100b14);
+  color: #f3e8ef;
   font-family: Georgia, serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 25px;
+  padding: 30px 18px;
 }
 
 .container {
   width: 100%;
-  max-width: 430px;
+  max-width: 480px;
+  margin: auto;
   text-align: center;
 }
 
-.small {
+.subtitle {
+  font-size: 10px;
   letter-spacing: 4px;
-  font-size: 11px;
-  color: #a77c7a;
+  color: #bd91bd;
+  margin-top: 35px;
 }
 
 h1 {
-  font-size: 35px;
+  color: #d4a0b4;
+  font-size: 34px;
   font-weight: normal;
   font-style: italic;
-  color: #a96872;
+}
+
+.intro {
+  color: #c6b2c8;
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 320px;
+  margin: 20px auto;
 }
 
 .envelope {
-  margin: 35px auto;
-  width: 190px;
-  height: 125px;
-  background: #d9a5a0;
-  border-radius: 5px;
   position: relative;
+  width: 220px;
+  height: 145px;
+  background: #651d3b;
+  margin: 55px auto 35px;
+  border-radius: 5px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 45px;
-  box-shadow: 0 10px 25px #b98c8255;
+  box-shadow: 0 15px 40px #0009;
+  animation: float 3s ease-in-out infinite;
 }
 
-.heart {
+.envelope:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 110px solid transparent;
+  border-right: 110px solid transparent;
+  border-top: 85px solid #873b59;
+}
+
+.envelope:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  border-left: 110px solid #78213f;
+  border-right: 110px solid #78213f;
+  border-top: 75px solid transparent;
+}
+
+.seal {
   position: relative;
-  z-index: 2;
+  z-index: 3;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #59316f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f6dce9;
+  font-size: 27px;
+  box-shadow: 0 4px 15px #0007;
 }
 
 button {
-  background: #a96872;
+  background: #702b49;
+  border: 1px solid #b36b89;
   color: white;
-  border: none;
-  padding: 15px 28px;
+  padding: 15px 30px;
   border-radius: 30px;
-  font-size: 14px;
   font-family: Georgia, serif;
+  font-size: 14px;
   cursor: pointer;
+  transition: .3s;
 }
 
 button:active {
-  transform: scale(.97);
+  transform: scale(.96);
+}
+
+button:hover {
+  background: #893d60;
+}
+
+.note {
+  font-size: 11px;
+  color: #a78eae;
+  margin-top: 25px;
+  letter-spacing: 1px;
 }
 
 .letter {
   display: none;
-  background: #fffaf3;
-  padding: 28px 23px;
-  border-radius: 5px;
+  background: #f0e8e9;
+  color: #382936;
+  padding: 30px 23px;
+  margin-top: 35px;
+  border-radius: 6px;
   text-align: left;
   line-height: 1.9;
-  box-shadow: 0 8px 30px #9b777722;
+  font-size: 14px;
+  box-shadow: 0 15px 45px #0009;
   animation: appear 1s ease;
 }
 
-.letter h2 {
+.greeting {
   text-align: center;
-  font-weight: normal;
+  color: #752c4a;
+  font-size: 21px;
   font-style: italic;
-  color: #a96872;
+  font-weight: bold;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.letter p {
+  margin: 0 0 20px;
 }
 
 .signature {
   text-align: right;
+  color: #702b49;
   font-style: italic;
-  margin-top: 25px;
+  margin-top: 35px;
+  line-height: 2;
 }
 
-.final {
-  text-align: center;
-  margin-top: 25px;
+.bottom {
   display: none;
-  animation: appear 1s ease;
+  margin: 25px auto;
+  background: #42264e;
+  border-color: #80608e;
+}
+
+.footer {
+  color: #b18bad;
+  font-size: 12px;
+  line-height: 2;
+  margin: 40px auto 20px;
+}
+
+#opening {
+  animation: appear 1.2s ease;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 @keyframes appear {
   from {
     opacity: 0;
-    transform: translateY(15px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@media (max-width: 360px) {
+  .letter {
+    padding: 25px 17px;
+    font-size: 13px;
+  }
+
+  h1 {
+    font-size: 29px;
   }
 }
 </style>
@@ -124,98 +220,194 @@ button:active {
 
 <div class="container">
 
-  <p class="small">A LITTLE SOMETHING FOR YOU</p>
+  <div id="opening">
 
-  <h1>For Gerleen ♡</h1>
+    <p class="subtitle">
+      A LITTLE SOMETHING FROM KIRBY
+    </p>
 
-  <p>
-    There are some things I still wish
-    I could tell you.
-  </p>
+    <h1>For Gerleen ♡</h1>
 
-  <div class="envelope">
-    <span class="heart">♡</span>
+    <p class="intro">
+      I have something I've been wanting
+      to tell you. Take your time and
+      read it whenever you're ready.
+    </p>
+
+    <div class="envelope">
+      <div class="seal">♡</div>
+    </div>
+
+    <button onclick="openLetter()">
+      Open my letter ♡
+    </button>
+
+    <p class="note">
+      Made with love, especially for you.
+    </p>
+
   </div>
 
-  <button onclick="openLetter()" id="openBtn">
-    Open my letter
-  </button>
 
   <div class="letter" id="letter">
 
-    <h2>Dear Gerleen,</h2>
+    <div class="greeting">
+      Dear My Husband/Baby/Asawa/Bebi/<br>
+      SinigangNaKabayo/God/Bossing
+    </div>
 
     <p>
-      I don't really know where to begin,
-      but I know there are things I need
-      to say, and I don't want to leave
-      them unspoken.
+      I honestly don't know how to start this,
+      but there's still so much I want to tell you.
     </p>
 
     <p>
-      I've had time to think about us,
-      about the things that happened,
-      and about the things I could have
-      done better. I know I cannot
-      change the past, and I don't expect
-      a letter to erase everything.
+      First, I want you to know po that I'm genuinely
+      sorry for what happened to us po. I know it
+      was an accident, but I also know that it
+      doesn't change how much it hurt you po.
+      I know po how difficult it was for you to let
+      someone in po, to give someone your trust
+      and affection, and I hate that I became
+      the reason you regretted opening your heart
+      to someone po.
     </p>
 
     <p>
-      But I want you to know that my
-      feelings for you still matter to me.
-      I still choose you, and if there's
-      still a possibility for us, I would
-      genuinely want to make things right.
+      I really wish i could go back to that day po
+      and do things differently po. I wish po i
+      could take back that mistake po, but I can't po ih.
+      All I can do now po is acknowledge what I did
+      and learn from it po.
     </p>
 
     <p>
-      I'm not asking you to forget
-      everything or trust me immediately.
-      I want to earn that trust through
-      my actions, not just through words.
+      Baby, I know you've already given me chances po,
+      and I know I haven't handled them the way
+      I should have po. I'm not going to pretend
+      that I deserve another one just because
+      I want it so badly po. But I hope you know
+      that I still want to pursue you po. I still
+      want to court you po, get to know you even
+      more, and make you feel how much I genuinely
+      appreciate and love you po.
     </p>
 
     <p>
-      I miss what we had, but more than
-      that, I want the chance to build
-      something better with you.
+      I don't want to stop loving you po just because
+      things became difficult po. I don't want to
+      look for someone else po and i don't want
+      anyone or anything else po. You're the person
+      I want, and my feelings aren't something
+      i'm saying po just because I'm afraid
+      of losing you.
     </p>
 
     <p>
-      If your heart still has room for me,
-      would you consider giving us
-      another chance?
+      I know po you told me that you don't believe
+      in love anymore, that you're tired of
+      disappointments na po, and that you think
+      I'll eventually get tired of you too po.
+      But baby, I wish you could see yourself
+      the way i see you and love you po.
+      You don't have to be easy to love all
+      the time po. You don't have to have
+      everything figured out po. I want to
+      understand you po, even the parts of
+      yourself po that you find difficult to
+      let other people see po.
     </p>
 
     <p>
-      And if you need time, I'll respect
-      that too. I just wanted you to know
-      how I truly feel.
+      I want to experience more of you po.
+      Your random stories, your kulit moments,
+      your moods, your little habits, and even
+      the simplest things about you po.
+      I don't want to miss out on the person
+      you are po just because I made a mistake
+      that I should've been more careful about po.
+    </p>
+
+    <p>
+      And if you can't give me another chance
+      right now po, I understand. I won't force
+      you to feel something you're not ready
+      to feel pa po. I know i can't ask you
+      to trust me immediately po when I'm the
+      one who gave you reasons not to po.
+    </p>
+
+    <p>
+      But please know that what I feel for you
+      is still here baby. I still want to make
+      things right, and I still hope that someday,
+      once you're willing na po, I can show you
+      that I am better na and still be much
+      better po.
+    </p>
+
+    <p>
+      I don't want us to go back to how things
+      were po just for the sake of having you
+      back po. I want us po to have something
+      much better po, something po na we can
+      both feel secure and happy in.
+    </p>
+
+    <p>
+      I still want you, baby. I still want us.
+      And if god gives us another opportunity po,
+      I will do things right this time po.
+    </p>
+
+    <p>
+      <strong>I love you po, Gerleen. Always po</strong>
     </p>
 
     <div class="signature">
-      With all my sincerity,<br>
-      Kirby ♡
+      Always wishing you the best po,<br><br>
+
+      <strong>
+        Your Wife/Baby/Asawa/Bebi/<br>
+        AdobongAso/Kawal/Alagad ♡
+      </strong>
     </div>
 
   </div>
 
-  <div class="final" id="final">
-    <h2 style="color:#a96872;font-weight:normal;">
-      Whatever happens, thank you
-      for reading this. ♡
-    </h2>
+  <button class="bottom" id="closeBtn"
+    onclick="closeLetter()">
+    Close letter
+  </button>
+
+  <div class="footer">
+    If It's Still You and Me... ♡<br>
+    Made by Kirby, with love.
   </div>
 
 </div>
 
 <script>
 function openLetter() {
+  document.getElementById("opening").style.display = "none";
   document.getElementById("letter").style.display = "block";
-  document.getElementById("openBtn").style.display = "none";
-  document.getElementById("final").style.display = "block";
-  document.querySelector(".envelope").style.display = "none";
+  document.getElementById("closeBtn").style.display = "block";
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+function closeLetter() {
+  document.getElementById("letter").style.display = "none";
+  document.getElementById("opening").style.display = "block";
+  document.getElementById("closeBtn").style.display = "none";
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 }
 </script>
 
